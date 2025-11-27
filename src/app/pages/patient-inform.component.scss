@@ -1,0 +1,154 @@
+.page-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #f4f8fa;
+}
+
+.card-form {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 720px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .logo {
+    text-align: center;
+    margin-bottom: 8px;
+    img {
+      max-width: 140px;
+      height: auto;
+    }
+  }
+
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 12px;
+
+    h2 {
+      font-size: 1.5rem;
+      color: #1e2a38;
+      margin: 0;
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      stroke: #2563eb;
+      fill: none;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.875rem;
+      color: #374151;
+
+      input {
+        margin-top: 4px;
+        padding: 10px 12px;
+        border: 1px solid #cfd8dc;
+        border-radius: 6px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color .2s;
+
+        &:focus {
+          border-color: #1976d2;
+          background-color: #f0f9ff;
+        }
+      }
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+
+      button {
+        flex: 1;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: background 0.2s;
+      }
+
+      .primary {
+        background: #1976d2;
+        color: white;
+
+        &:hover {
+          background: #145ca8;
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+      }
+
+      .ghost {
+        background: transparent;
+        border: 1px solid #1976d2;
+        color: #1976d2;
+
+        &:hover {
+          background: #e8f0fe;
+        }
+      }
+    }
+
+    .error {
+      color: #d32f2f;
+      text-align: center;
+      margin-top: 4px;
+    }
+  }
+
+  .toast {
+    background: #e0f2fe;
+    padding: 10px;
+    border-radius: 8px;
+    color: #0369a1;
+    text-align: center;
+    font-weight: 500;
+    border: 1px solid #7dd3fc;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-form {
+    width: 95%;
+    padding: 24px 16px;
+  }
+}

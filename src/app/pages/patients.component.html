@@ -1,0 +1,107 @@
+<div class="patient-wrapper">
+  <div class="patient-card">
+    <h2>🩺 Randevu Al</h2>
+
+    <!-- Spinner -->
+    <div *ngIf="busy" class="spinner-overlay">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- === Form === -->
+    <form #f="ngForm" (ngSubmit)="save(f)">
+      <!-- Tarih & Saat -->
+      <div class="form-row">
+        <input type="date"
+               name="appointmentDate"
+               [min]="today"
+               required
+               [(ngModel)]="model.appointmentDate">
+
+        <input type="time"
+               name="appointmentTime"
+               step="900"
+               required
+               [(ngModel)]="model.appointmentTime">
+      </div>
+
+      <!-- Doktor arama -->
+      <label>
+        <span>Doktor / Branş Ara</span>
+        <input type="text"
+               name="q"
+               [(ngModel)]="doctorQuery"
+               placeholder="Örn. Kardiyoloji veya Ayşe">
+      </label>
+
+      <!-- Doktor seçimi -->
+      <label>
+        <span>Doktor Seç</span>
+        <select name="doctorId"
+                required
+                [(ngModel)]="model.doctorId">
+          <option value="" disabled selected>Doktor seçiniz</option>
+          <option *ngFor="let d of filteredDoctors" [value]="d.id">
+            {{ d.firstName }} {{ d.lastName }} — {{ d.department }}
+          </option>
+        </select>
+      </label>
+
+      <!-- Düğmeler -->
+      <div class="form-row btns">
+        <button type="submit" [disabled]="f.invalid || busy">
+          {{ busy ? 'Kaydediliyor…' : 'Randevu Al' }}
+        </button>
+        <button type="button"
+                class="secondary"
+                [disabled]="busy"
+                (click)="reset(f)">
+          Temizle
+        </button>
+      </div>
+
+      <!-- Mesajlar -->
+      <div class="message error"   *ngIf="error">{{ error }}</div>
+      <div class="message success" *ngIf="ok">{{ ok }}</div>
+    </form>
+
+    <!-- === Randevularım === -->
+    <h3 class="mt-4">📅 Randevularım</h3>
+
+    <table *ngIf="appts.length; else noAppt">
+      <thead>
+        <tr>
+          <th>Tarih / Saat</th>
+          <th>Doktor</th>
+          <th>Durum</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of appts">
+          <td>{{ a.date | date : 'dd.MM.yyyy' }} - {{ a.time }}</td>
+          <td>{{ a.doctorFullName }}</td>
+          <td>
+            <span class="badge" [ngClass]="badge(a.status)">
+              {{ a.status }}
+            </span>
+          </td>
+
+          <!-- Sil butonu yalnızca PENDING iken -->
+           <td>
+  <button
+    class="btn-danger"
+    (click)="onDelete(a)"
+    [disabled]="busy || a.status === 'FINAL'">
+    Sil
+  </button>
+</td>
+
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #noAppt>
+      <p class="muted">Henüz randevun yok.</p>
+    </ng-template>
+  </div>
+</div>

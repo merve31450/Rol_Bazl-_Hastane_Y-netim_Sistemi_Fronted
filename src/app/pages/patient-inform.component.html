@@ -1,0 +1,48 @@
+<div class="page-container">
+  <div class="card-form">
+    <div class="logo">
+      <img src="assets/images/logo.png" alt="Logo" />
+    </div>
+
+    <div class="heading">
+      <h2>Hasta Bilgileri</h2>
+      <svg *ngIf="busy()" class="spinner" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" stroke-opacity=".25"></circle>
+        <path d="M22 12a10 10 0 0 1-10 10"></path>
+      </svg>
+    </div>
+
+    <div *ngIf="toast()" class="toast">{{ toast() }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="grid">
+        <label>
+          <span>TC Kimlik</span>
+          <input formControlName="identity" placeholder="00000000000" />
+          <small class="err" *ngIf="f.identity.touched && f.identity.invalid">
+            TC 11 haneli olmalı
+          </small>
+        </label>
+        <label><span>Telefon</span><input formControlName="phone" /></label>
+        <label><span>Adres</span><input formControlName="address" /></label>
+        <label><span>Alerji</span><input formControlName="alergy" /></label>
+        <label><span>Hastalık</span><input formControlName="diases" /></label>
+        <label><span>İlaç</span><input formControlName="medicine" /></label>
+        <label><span>İlaç Saati</span><input formControlName="medicineTime" type="time" /></label>
+        <label><span>İlaç Tarihi</span><input formControlName="medicineDate" type="date" /></label>
+        <label><span>Doğum Tarihi</span><input formControlName="birthDate" type="date" /></label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary" [disabled]="busy()">
+          {{ submitLabel() }}
+        </button>
+        <button type="button" class="ghost" (click)="resetForm()" [disabled]="busy()">
+          Temizle
+        </button>
+      </div>
+
+      <p class="error" *ngIf="error()">{{ error() }}</p>
+    </form>
+  </div>
+</div>

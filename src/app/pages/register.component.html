@@ -1,0 +1,83 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="logo">
+      <img src="assets/images/logo.png" alt="NiceAdmin Logo" />
+    </div>
+
+    <form #f="ngForm" (ngSubmit)="register(f)">
+      <h2>Hesap Oluştur</h2>
+      <p class="subtitle">Kişisel Bilgilerinizi Doldrun</p>
+
+      <label>
+        Ad
+        <input name="firstName"
+               [(ngModel)]="model.firstName"
+               type="text"
+               required />
+      </label>
+
+      <label>
+        Soyad
+        <input name="lastName"
+               [(ngModel)]="model.lastName"
+               type="text"
+               required />
+      </label>
+
+     
+
+      <label>
+        Email
+        <input name="email"
+               [(ngModel)]="model.email"
+               type="email"
+               required />
+      </label>
+
+      <label>
+        Şifre
+        <input name="password"
+               [(ngModel)]="model.password"
+               type="password"
+               required minlength="4" />
+      </label>
+
+      <label>
+        Rol
+        <select name="role"
+                [(ngModel)]="model.role"
+                required>
+          <option value="" disabled selected>Rol Seç</option>
+          <option value="DOCTOR">Doktor</option>
+          <option value="PATIENT">Hasta</option>
+        </select>
+      </label>
+
+      <label *ngIf="model.role === 'DOCTOR'">
+        Branş
+        <input name="department"
+               [(ngModel)]="model.department"
+               type="text"
+               placeholder="Örn. Kardiyoloji"
+               required />
+      </label>
+
+      <label class="terms">
+        <input name="termsAgreed"
+               [(ngModel)]="model.termsAgreed"
+               type="checkbox"
+               required />
+        Tüm kullanım şartlarını kabul ediyorum <a href="#">şartları okuyun</a>
+      </label>
+
+      <button type="submit" [disabled]="f.invalid || busy">
+        {{ busy ? 'Creating…' : 'Hesabı Oluştur' }}
+      </button>
+
+     
+      <p *ngIf="error" class="error">{{ error }}</p>
+    </form>
+
+   
+  </div>
+</div>

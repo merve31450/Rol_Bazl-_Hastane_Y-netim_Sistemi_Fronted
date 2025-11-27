@@ -1,0 +1,57 @@
+<header class="topbar">
+  <div class="brand">
+
+    Hastane Paneli
+  </div>
+
+  <button class="logout-btn" (click)="logout()">
+
+    Çıkış
+  </button>
+</header>
+
+<div class="body">
+  <aside class="sidebar">
+    <!-- Ortak -->
+
+    <ng-container *ngIf="(user$ | async) as user">
+      <!-- DOCTOR -->
+   
+
+      <a *ngIf="user.role === 'DOCTOR'"
+         routerLink="/panel/doctor/prescriptions"
+         routerLinkActive="active">
+       
+        Reçeteler
+      </a>
+
+      <!-- PATIENT -->
+      <a *ngIf="user.role === 'PATIENT'"
+         routerLink="/panel/patient"
+         routerLinkActive="active">
+        
+        Randevu Al
+      </a>
+
+      <!-- PATIENT profile -->
+      <a *ngIf="user.role === 'PATIENT'"
+         routerLink="/panel/patient-info"
+         routerLinkActive="active">
+      
+        Profil
+      </a>
+
+      <!-- ORTAK: Randevularım -->
+      <a *ngIf="user.role === 'DOCTOR'"
+         routerLink="/panel/appointments"
+         routerLinkActive="active">
+        
+        Randevularım
+      </a>
+    </ng-container>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

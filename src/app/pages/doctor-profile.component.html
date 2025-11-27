@@ -1,0 +1,9 @@
+<!-- doctor-profile.component.html -->
+<h2>Doktor Profilini Tamamla</h2>
+<div *ngIf="err" class="alert error">{{ err }}</div>
+<div *ngIf="ok"  class="alert success">{{ ok }}</div>
+
+<input [(ngModel)]="department" placeholder="Branş (ör. Kardiyoloji)" />
+<button (click)="save()" [disabled]="busy">
+  {{ busy ? 'Kaydediliyor…' : 'Kaydet' }}
+</button>

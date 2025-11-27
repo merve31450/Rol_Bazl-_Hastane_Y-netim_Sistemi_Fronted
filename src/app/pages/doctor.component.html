@@ -1,0 +1,56 @@
+<div class="doctor-panel">
+
+  <!-- ░░░ FORM ░░░ -->
+  <div class="doctor-form card">
+    <h2><span>👨‍⚕️</span> Doktor Bilgileri</h2>
+
+    <form #f="ngForm" (ngSubmit)="save(f)">
+      <div class="form-row">
+        <input name="firstName"  [(ngModel)]="model.firstName"  placeholder="Ad"   required />
+        <input name="lastName"   [(ngModel)]="model.lastName"   placeholder="Soyad" required />
+        <input name="department" [(ngModel)]="model.department" placeholder="Branş" required />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="f.invalid || busy">
+          {{ busy ? 'Kaydediliyor…' : (editId ? 'Güncelle' : 'Kaydet') }}
+        </button>
+        <button type="button" class="ghost" (click)="reset(f)">Temizle</button>
+      </div>
+
+      <div class="messages">
+        <div *ngIf="error" class="alert error">{{ error }}</div>
+        <div *ngIf="ok"    class="alert success">{{ ok }}</div>
+      </div>
+    </form>
+  </div>
+
+  <!-- ░░░ TABLO ░░░ -->
+  <div class="doctor-list card">
+    <h3>Mevcut Doktorlar</h3>
+
+    <input class="search" placeholder="Doktor adıyla ara..." [(ngModel)]="searchText" />
+
+    <table *ngIf="filteredDoctors().length; else emptyTpl">
+      <thead>
+        <tr><th>ID</th><th>Ad</th><th>Soyad</th><th>Branş</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of filteredDoctors()">
+          <td>{{ d.id }}</td>
+          <td>{{ d.firstName }}</td>
+          <td>{{ d.lastName }}</td>
+          <td>{{ d.department }}</td>
+          <td>
+            <button (click)="edit(d)">Düzenle</button>
+            <button (click)="remove(d.id)" class="danger">Sil</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #emptyTpl>
+      <div class="muted">Hiç doktor yok.</div>
+    </ng-template>
+  </div>
+</div>

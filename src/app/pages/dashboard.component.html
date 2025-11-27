@@ -1,0 +1,142 @@
+<main class="dashboard-page">
+<nav class="top-navbar">
+  <div class="nav-container">
+    <a href="#hero" class="nav-link">Anasayfa</a>
+    <a href="#about" class="nav-link">Hakkımızda</a>
+    <a href="#services" class="nav-link">Hizmetler</a>
+    <a href="#contact" class="nav-link">İletişim</a>
+  </div>
+</nav>
+
+<!-- src/app/pages/dashboard.component.html -->
+<section id="hero" class="section hero centered-hero">
+  <div class="container text-center">
+
+    <!-- Üst Başlık -->
+    <h1 class="hero-title">Şefkatli Bakım, İleri Tıp</h1>
+
+    <!-- Açıklama Metni -->
+    <p class="hero-subtitle">
+      Yirmi yılı aşkın süredir, hastalarımızın hak ettiği kişisel dokunuşla son teknoloji tıbbi hizmeti sunuyoruz.
+    </p>
+
+   <!-- BUTON ALANI -->
+<div class="btn-wrapper">
+  <a class="btn-large-primary" routerLink="/login">Randevu Al</a>
+</div>
+
+    <!-- Sağda Kayan Resimler -->
+    <div class="hero-gallery">
+      <div class="gallery-track">
+        <img src="assets/images/son.jpg" alt="Resim 1" />
+        <img src="assets/images/hastane.jpg" alt="Resim 2" />
+        <img src="assets/images/ameliyathane.jpg" alt="Resim 3" />
+        <img src="assets/images/yaslı.jpg" alt="Resim 4" />
+      </div>
+    </div>
+
+  </div>
+
+
+
+
+
+  <!-- 2) Hakkımızda -->
+  <section id="about" class="section about">
+    <div class="container about-inner">
+      <div class="about-text">
+        <h2>Hakkımızda</h2>
+        <p>
+          Multidisipliner uzman ekibimiz, her hastanın kendine özgü ihtiyaçlarına
+          göre uyarlanmış kapsamlı bir bakım almasını sağlıyor. Önleyici hizmetlerden
+          karmaşık prosedürlere kadar her alanda yanınızdayız.
+        </p>
+      </div>
+      <div class="about-image">
+        <img src="assets/images/doktor.jpg" 
+        alt="Klinik Görseli">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) İstatistikler -->
+  <section id="stats" class="section stats">
+    <div class="container stats-grid">
+      <div class="stat">
+        <h3>15000+</h3>
+        <p>Hizmet Verilen Hastalar</p>
+      </div>
+      <div class="stat">
+        <h3>25+</h3>
+        <p>Yılların Mükemmelliği</p>
+      </div>
+      <div class="stat">
+        <h3>50+</h3>
+        <p>Tıp Uzmanları</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) Hizmetler -->
+  <section id="services" class="section services">
+  <div class="container">
+    <h2>Hizmetlerimiz</h2>
+
+    <ul class="services-list">
+      <li class="service-item">
+        <div class="service-icon">🚑</div>
+        <div class="service-title">7/24 Acil Bakım</div>
+        <img
+          src="assets/images/acil.jpg"
+          alt="Acil Bakım"
+          class="service-image"
+        />
+      </li>
+      <li class="service-item">
+        <div class="service-icon">🏥</div>
+        
+        <div class="service-title">Özel Poliklinikler</div>
+         <img
+          src="assets/images/images.jpg"
+          alt="Acil Bakım"
+          class="service-image"
+        />
+      </li>
+      <li class="service-item">
+        <div class="service-icon">🔬</div>
+        <div class="service-title">Radyoloji &amp; Görüntüleme</div>
+       <img
+          src="assets/images/radyoloji.jpg"
+          alt="Acil Bakım"
+          class="service-image"
+        />
+      </li>
+      <li class="service-item">
+        <div class="service-icon">🧪</div>
+        
+        <div class="service-title">Laboratuvar Testleri</div>
+        <img
+          src="assets/images/laboratuvar.jpg"
+          alt="Acil Bakım"
+          class="service-image"
+        />
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+  <!-- 5) İletişim -->
+  <section id="contact" class="section contact">
+    <div class="container contact-inner">
+      <h2>Bize Ulaşın</h2>
+      <p>
+        Her türlü soru ve randevu talepleriniz için aşağıdaki numarayı arayabilirsiniz
+      </p>
+      <div class="contact-info">
+        <span class="icon">📞</span>
+        <strong>+1 (555) 911-2468</strong>
+      </div>
+    </div>
+  </section>
+

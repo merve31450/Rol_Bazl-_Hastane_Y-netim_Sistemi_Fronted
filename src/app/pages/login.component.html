@@ -1,0 +1,51 @@
+<div class="login-page">
+  <div class="login-card">
+    <!-- Logo üstte ortalanmış -->
+    <div class="logo">
+      <img src="assets/images/logo.png" alt="NiceAdmin Logo" />
+    </div>
+
+    <form #f="ngForm" (ngSubmit)="login(f)">
+      <h2>Oturum Aç</h2>
+      <p class="subtitle">Lütfen Bilgileri Doldurun&amp; password to login</p>
+
+      <label>
+        Mail Adresi
+        <input
+          name="email"
+          [(ngModel)]="model.email"
+          type="email"
+          placeholder="mail@adresi.com"
+          required
+        />
+      </label>
+
+      <label>
+        şifre
+        <input
+          name="password"
+          [(ngModel)]="model.password"
+          type="password"
+          placeholder="••••••••"
+          required
+          minlength="4"
+        />
+      </label>
+
+      <div class="options">
+        <label><input type="checkbox" /> Beni Hatırla</label>
+      </div>
+
+      <button type="submit" [disabled]="f.invalid || busy">
+        {{ busy ? 'Logging in…' : 'Giriş Yap' }}
+      </button>
+
+      <p class="no-account">
+     
+        <a (click)="goToRegister()">Yeni Kayıt Oluştur</a>
+      </p>
+
+      <p *ngIf="error" class="error">{{ error }}</p>
+    </form>
+
+    

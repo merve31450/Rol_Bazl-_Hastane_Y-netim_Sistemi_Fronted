@@ -1,0 +1,16 @@
+:host{display:block}
+.wrapper{max-width:980px;margin:24px auto;padding:8px}
+.card{padding:14px;margin:12px 0;border:1px solid #e5e7eb;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+input{padding:10px;border:1px solid #d1d5db;border-radius:10px}
+.actions{margin-top:10px;display:flex;gap:8px}
+button{padding:10px 14px;border:0;border-radius:10px;cursor:pointer}
+button.ghost{background:#f3f4f6}
+button.danger{background:#fee2e2}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid #eee;padding:8px;text-align:left}
+.muted{color:#6b7280}
+.error{color:#b91c1c;margin-top:6px}
+.ok{color:#16a34a;margin-top:6px}
+@media (max-width:900px){ .grid{grid-template-columns:1fr 1fr} }
+@media (max-width:600px){ .grid{grid-template-columns:1fr} }

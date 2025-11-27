@@ -1,0 +1,81 @@
+// 1) Temel renk/boşluk değişkenleri
+$primary: #1976d2;
+$primary-dark: darken($primary, 6%);
+$border: #e5e7eb;
+$bg: #fafafa;
+
+// 2) Genel yerleşim
+:host { display: block; height: 100vh; }
+
+.topbar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  border-bottom: 1px solid $border;
+  background: #fff;
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .logout-btn {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    border: none;
+    padding: .45rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    background: $primary;
+    color: #fff;
+    transition: background .2s;
+
+    &:hover { background: $primary-dark; }
+  }
+}
+
+.body { flex: 1; display: flex; min-height: 0; }
+
+// -- Sidebar --------------------------------------------------------
+.sidebar {
+  width: 220px;
+  border-right: 1px solid $border;
+  padding: .75rem .75rem 1rem;
+  background: $bg;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  overflow-y: auto;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .55rem .6rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #374151;      // slate-700
+    font-size: .925rem;
+    transition: background .15s;
+
+    mat-icon { font-size: 20px; }
+  }
+
+  a.active,
+  a:hover { background: #eef2ff; }
+}
+
+// -- İçerik --------------------------------------------------------
+.content {
+  flex: 1;
+  padding: 1rem;
+  min-width: 0;
+  overflow: auto;
+}

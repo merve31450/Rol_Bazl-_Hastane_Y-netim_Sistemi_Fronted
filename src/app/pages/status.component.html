@@ -1,0 +1,10 @@
+<form (ngSubmit)="updateStatus()" #f="ngForm">
+  <input name="doctorId" [(ngModel)]="form.doctorId" placeholder="Doktor ID" required />
+  <input name="appointmentId" [(ngModel)]="form.appointmentId" placeholder="Randevu ID" required />
+  <select name="status" [(ngModel)]="form.status" required>
+    <option value="APPROVED">Onayla</option>
+    <option value="REJECTED">Reddet</option>
+  </select>
+  <button type="submit">Durum Güncelle</button>
+</form>
+<p *ngIf="updated">Durum güncellendi! Yeni durum: {{ updated.status }}</p>

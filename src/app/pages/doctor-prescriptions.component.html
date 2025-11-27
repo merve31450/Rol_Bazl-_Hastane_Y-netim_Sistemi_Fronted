@@ -1,0 +1,33 @@
+<div class="page-container">
+  <div class="prescription-card">
+    <div class="title">
+      <h2>📝 Yeni Reçete</h2>
+    </div>
+
+    <form #f="ngForm" (ngSubmit)="save(f)" novalidate>
+      <!-- Hasta Seç -->
+      <label>
+        Hasta
+        <select name="patientId" [(ngModel)]="model.patientId" required>
+          <option [ngValue]="undefined" disabled selected>— Seç —</option>
+          <option *ngFor="let p of patients" [ngValue]="p.id">
+            {{ p.firstName }} {{ p.lastName }}
+          </option>
+        </select>
+      </label>
+
+      <!-- İçerik -->
+      <label>
+        Reçete İçeriği
+        <textarea name="content" [(ngModel)]="model.content" rows="6" required></textarea>
+      </label>
+
+      <button type="submit" [disabled]="busy || f.invalid">
+        {{ busy ? 'Kaydediliyor…' : 'Kaydet' }}
+      </button>
+
+      <p *ngIf="ok" class="success-msg">{{ ok }}</p>
+      <p *ngIf="error" class="error-msg">{{ error }}</p>
+    </form>
+  </div>
+</div>
